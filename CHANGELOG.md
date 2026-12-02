@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/flakeyard/atom-text/compare/v0.1.2...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* expose tool config paths for FY-0044 ([#55](https://github.com/flakeyard/atom-text/issues/55)) ([08b571f](https://github.com/flakeyard/atom-text/commit/08b571ff72515991c78db3ce148df34f449cb6c0))
+
 ## [0.1.2](https://github.com/flakeyard/atom-text/compare/v0.1.1...v0.1.2) (2026-11-19)
 
 
