@@ -3,8 +3,7 @@
 # flag; typos also gets --isolated, so that it reads no configuration file it
 # finds itself, and editorconfig-checker reads none once it gets -config. The
 # check runs the same entry and arguments.
-{ root, shared }:
-{ self, ... }:
+{ configs }:
 {
   _file = ./hooks.nix;
 
@@ -15,14 +14,6 @@
       pkgs,
       ...
     }:
-    let
-      # A project file the atom does not take fails evaluation, instead of
-      # being ignored.
-      configs = import ./configs.nix {
-        inherit lib root shared;
-        project = self.outPath;
-      };
-    in
     {
       pre-commit.settings.hooks = {
         typos = {

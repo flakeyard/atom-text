@@ -40,7 +40,7 @@ jobs:
         "test-configs-nested","test-configs-no-editorconfig",
         "test-configs-typos","test-configs-typos-dotted",
         "test-configs-typos-underscore","test-errors","test-excluded",
-        "test-follows","test-generated","test-good","test-next-major",
+        "test-follows","test-forbid-tool-configs","test-generated","test-good","test-next-major",
         "test-not-excluded","test-workspace","text","treefmt","workflows"]
       # Weekly, the apps that need the network: the links of the Markdown files
       # and the online audits of the workflows.

@@ -4,7 +4,12 @@
 # inputs and the root of the repository reach the other files only as
 # function arguments.
 atomInputs:
-{ inputs, ... }:
+{
+  inputs,
+  lib,
+  self,
+  ...
+}:
 let
   root = ./..;
   # The functions that atoms share, of the revision the atom pins (FY-0040).
@@ -16,23 +21,29 @@ let
   };
   # The warning of the next major version, with lib of the consumer's nixpkgs.
   warning =
-    lib:
+    pkgsLib:
     shared.warning {
-      inherit lib;
+      lib = pkgsLib;
       atom = "atom-text";
       inherit root;
     };
+  # The configuration file that each tool gets (FY-0037) and the paths
+  # exported via passthru.flakeyard.toolConfigs (FY-0044).
+  configs = import ./configs.nix {
+    inherit lib root shared;
+    project = self.outPath;
+  };
 in
 {
   key = toString ./default.nix;
   _file = ./default.nix;
   imports = [
     (upstream "git-hooks" atomInputs.git-hooks.flakeModule)
-    (import ./hooks.nix { inherit root shared; })
+    (import ./hooks.nix { inherit configs; })
     (import ./checks.nix {
       inherit (atomInputs) git-hooks;
       inherit warning;
     })
-    (import ./shell.nix { inherit warning; })
+    (import ./shell.nix { inherit configs warning; })
   ];
 }
