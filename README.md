@@ -167,7 +167,10 @@ have no effect: change the configuration file, or override `entry`.
     git-hooks.nix with the project's global excludes, over the whole source of
     the project, without network access. Any change of the project rebuilds it;
   - `devShells.flakeyard-text`: typos and editorconfig-checker, which
-    atom-workspace joins into `devShells.default`.
+    atom-workspace joins into `devShells.default`, with
+    `passthru.flakeyard.toolConfigs` listing the dedicated configuration paths
+    of typos and editorconfig-checker relative to the root, excluding
+    `.editorconfig` ([FY-0044][fy-0044]).
 
 Supported systems are `x86_64-linux` and `aarch64-linux`.
 
@@ -237,7 +240,11 @@ imports the atom as consumers do, with [atom-data-formats][atom-data-formats],
 - `test-excluded`, `test-not-excluded`, `test-generated`: the project's global
   excludes skip the failing files in the check, other excludes do not, and the
   files that tools write pass;
-- `test-workspace`: the hooks, the check and the shell with atom-workspace;
+- `test-workspace`: the hooks, the check and the shell (including
+  `passthru.flakeyard.toolConfigs`) with atom-workspace;
+- `test-forbid-tool-configs`: end-to-end enforcement of
+  `passthru.flakeyard.toolConfigs` with `workspace.forbidToolConfigs = true` in
+  atom-workspace ([FY-0044][fy-0044]);
 - `test-follows`: the error for a missing `follows`;
 - `test-next-major`: the warning of the next major version.
 
@@ -301,6 +308,8 @@ not released yet ([FY-0038][fy-0038]).
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0038-roll-out-the-atoms.md
 [fy-0040]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0040-share-code-through-lib-repositories.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md
 [lib-atom]: https://github.com/flakeyard/lib-atom
 [typos]: config/typos.toml
 [versioning]: https://github.com/flakeyard/.github/blob/main/VERSIONING.md

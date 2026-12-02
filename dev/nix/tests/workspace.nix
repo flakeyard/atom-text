@@ -24,6 +24,14 @@
         "editorconfig-checker is the project's" =
           hooks.editorconfig-checker.package == pkgs.editorconfig-checker;
         "CHANGELOG.md is excluded" = pkgs.lib.elem ''^CHANGELOG\.md$'' excludes;
+        "devShells.flakeyard-text exports toolConfigs" =
+          flake.devShells.${system}.flakeyard-text.passthru.flakeyard.toolConfigs == [
+            "typos.toml"
+            "_typos.toml"
+            ".typos.toml"
+            ".editorconfig-checker.json"
+            ".ecrc"
+          ];
       };
     }
   );
