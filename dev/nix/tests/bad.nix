@@ -13,9 +13,10 @@
         log=${failure}/testBuildFailure.log
         cat "$log"
         # The findings of editorconfig-checker under the line of a file,
-        # without colours; their case differs between its versions.
+        # without colours or prek's two-space hook output indent; their case
+        # differs between its versions.
         findings() {
-          sed 's/\x1b\[[0-9;]*m//g' "$log" \
+          sed 's/\x1b\[[0-9;]*m//g; s/^  //' "$log" \
             | awk -v file="$1:" '$0 == file { on = 1; next } on && /^\t/ { print; next } { on = 0 }'
         }
         grep -F 'spelling.txt:1:' "$log"
